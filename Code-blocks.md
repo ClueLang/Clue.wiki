@@ -1,0 +1,217 @@
+Code blocks in Clue start with `{` and end with `}`.
+
+Note that `{` and `}` are also used for defining tables:
+```
+local x = {} //x is a table, not a code block
+
+{
+    //while this is a code block
+}
+```
+
+Below is a list of all code blocks in Clue and their differences with Lua's.
+
+## If statements/`elseif` chains
+These work pretty much the same way as Lua's:
+```
+if condition {
+    //code
+} elseif other {
+    //more code
+} else {
+    //even more code
+}
+```
+
+## Do blocks
+These ones don't use the `do` keyword anymore, they only need `{` and `}`:
+```
+{
+    //code
+}
+```
+
+## Functions
+Clue's functions work the exact same way as Lua's but with a different keyword (`fn`) and some additions:
+
+### Local functions
+These remain the exact same as Lua's:
+```
+local fn foo() {
+    //code
+}
+```
+
+### Global functions
+These must be defined with the `global` keyword:
+```
+global fn bar() {
+    //code
+}
+```
+
+### Static functions
+These must be defined with the `static` keyword.
+
+Just like static variables these functions will be at file scope in the output file, so they will be available to only all Clue files.
+
+Static functions also count towards the 200 locals limit that the file scope can have.
+
+While you can define static functions anywhere, they should be put in the Clue code's file scope as they will always be put at file scope in the output file too: if you define a static function inside another function the static function will not be able to use the other function's locals (unless they are passed as arguments when calling the static function).
+```
+static fn fizz() {
+    //code
+}
+```
+
+### Methods and functions inside tables
+Methods work the same way but are defined and called with `::` instead of `:`.
+
+To define methods/functions inside tables the `method` keyword has to be used:
+```
+local t = {};
+method t::foo() {
+    //code
+}
+t::foo();
+```
+
+### Default values
+A function's arguments can have default values, if that argument is nil it will set to the default value.
+
+The arguments are checked from last to first:
+```
+local fn foo(x = 3, y = 5) {
+    //code
+}
+```
+This code will be converted to:
+```lua
+local function foo(x, y)
+    if y == nil then y = 5 end
+    if x == nil then x = 3 end
+	
+end
+```
+
+## Loops
+Clue has all Lua's loops, but adds a few more loops.
+
+### Numerical for loops
+These loops remain unchanged from Lua:
+```
+for i = 1, 10 {
+    print(i); //will print from 1 to 10
+}
+
+for i = 10, 1, -1 {
+    print(i); //will print from 10 to 1
+}
+```
+
+### Function for loops
+These loops are slightly changed and now use the keywords `of`, `in` and `with`:
+```
+for k, v of t {
+    //uses the iterator pairs with the table t
+}
+
+for k, v in t {
+    //uses the iterator ipairs with the table t
+}
+
+for k, v with myiter(...) {
+    //uses any custom iterator function with any amount of arguments
+    //it's pretty much Lua's for loop but with a different keyword
+}
+```
+
+### While loops
+These loops remain unchanged from Lua:
+```
+while condition {
+    //code
+}
+```
+
+### Until loops
+These loops are the opposite of a while loop, looping until the condition is true
+```
+until condition {
+    //code
+}
+```
+
+### Loop until loops
+Lua's repeat until loops work the same way in Clue but use a different keyword:
+```
+loop {
+    //code
+} until x;
+```
+
+### Loop loops
+These loops with a funny name will iterate forever until something external (like `break`) ends the loop:
+```
+local x = 1;
+loop {
+    x += 1;
+    if x == 5 {break} //by the way, break is a rare example where ; can be omitted
+}
+```
+
+### Continue
+`continue` is obviously not a loop itself but it can be used inside them, it works like `break` but instead of ending the loop it skips to the next iteration:
+```
+for i = 1, 10 {
+    if i == 5 {continue} //like break continue can have the ; omitted
+    print(i); //this will print from 1 to 10 except 5
+}
+```
+Clue will convert continue to `goto continue;` and add `::continue::` at the end of the loop, If the Lua version you're using has a `continue` keyword you can tell Clue to use it by enabling the `--continue` flag:
+```lua
+--without the flag enabled
+for i = 1, 10, 1 do
+    if i==5 then
+        goto continue;
+    end
+    print(i)
+    ::continue::
+end
+```
+```lua
+--with the flag enabled
+for i = 1, 10, 1 do
+    if i==5 then
+        continue;
+    end
+    print(i)
+end
+```
+
+## Try catch blocks
+The `try` block will run the given code block in protected mode: if the code errors your program will still continue:
+```
+try {
+    //code
+}
+```
+(Note: try blocks are converted into `pcall` calls, but they should *not* always be used instead of `pcall`: try blocks create a new function for pcall every time the block is ran in the code (this is to keep the scope working), if your try block only calls functions use `pcall` directly!)
+
+After a try block a `catch` block can be added, the catch block will only be ran if the try block resulted in an error:
+```
+try {
+    error("error message");
+} catch {
+    print("an error happened!");
+}
+```
+If you want to know the error message you can supply a variable name to the catch block:
+```
+try {
+    error("error message");
+} catch msg {
+    print(msg); //will print "error message"
+}
+```
+(The variable can also be used outside of the catch block.)

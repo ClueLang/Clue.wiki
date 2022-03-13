@@ -19,4 +19,13 @@ For a general introduction on Clue itself, read the [readme](https://github.com/
 - `;` cannot be omitted most of the time.
 - Comments are made with `// ...` or `/* ... */`
 
+## Compiling multiple files
+Clue will always output a single file: if more .clue files are compiled at once they will be merged togheter in `main.lua`, the output of these files will be stored as functions inside the table `_modules` (which should not be edited).
+
+If multiple files are compiled Clue will make the Lua code start from `main.clue`, as such that file must be present and it should handle loading the other files.
+
+To load a files you can use the `import` function, read more about it here
+
+##
+
 The wiki is being created right now, so it's currently WIP.

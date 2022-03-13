@@ -1,7 +1,6 @@
-## Tables
 Tables work the same way they do in Lua, but with a few additions:
 
-### Metatables
+## Metatables
 Metatables get a little easier to do with the new `meta` keyword:
 ```
 local mytable = {
@@ -18,7 +17,7 @@ local othertable = {
 };
 ```
 
-### Conditional indexing
+## Conditional indexing
 If you're not sure if you're indexing a table or not you can use `?.`, `?[` or `?::` to check beforehand:
 ```
 x = a.b?.c;

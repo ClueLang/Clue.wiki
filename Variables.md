@@ -65,7 +65,7 @@ h = h and 7;
 ```
 
 ### Pseudo variables
-The `$` "variable" is a new feature added by Clue, it rappresents the variable we are currently altering:
+The `$` "variable" can only be used when altering other variables, it rappresents the variable we are currently altering:
 ```
 local a = 3;
 a += $;

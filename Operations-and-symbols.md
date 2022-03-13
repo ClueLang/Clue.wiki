@@ -27,6 +27,25 @@ Only the not equals operator changed: `!=` must be used instead of `~=`
 
 Lua's keywords are replaced by symbols, but they work exactly the same.
 
+## Ternary
+While ternary is possible in Lua with `condition and x or y` it is not identical to C's ternary
+(if `condition` is true but `x` is nil or false it will return `y`).
+
+Clue adds `?` and `:` that replicate true ternary when compiled (if `condition` is true `x` will be returned no matter what).
+```
+local a = x ? y : z;
+```
+This code will be compiled to:
+```lua
+local _t0;      
+if x then       
+    _t0 = y;
+else
+    _t0 = z;
+end
+local a = _t0;
+```
+
 ## Altering
 - `=` Redefine
 - `+=` Increase

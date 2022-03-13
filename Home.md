@@ -10,7 +10,7 @@ For a general introduction on Clue itself, read the [readme](https://github.com/
 
 ## How to install and use
 1. Download the latest release and save it somewhere
-2. Open your system variables.
+2. Open your system variables
 3. Add the path to `clue.exe` in the PATH variable
 4. Type `clue` in cmd/PowerShell and it'll explain how to do the rest
 
@@ -25,7 +25,3 @@ Clue will always output a single file: if more .clue files are compiled at once 
 If multiple files are compiled Clue will make the Lua code start from `main.clue`, as such that file must be present and it should handle loading the other files.
 
 To load a files you can use the `import` function, read more about it [here](https://github.com/ClueLang/Clue/wiki/%22import%22-function)
-
-##
-
-The wiki is being created right now, so it's currently WIP.

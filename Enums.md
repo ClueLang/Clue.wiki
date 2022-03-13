@@ -9,8 +9,8 @@ local enum {
 car.color = RED;
 ```
 
-## Enums' value
-Each enum has a numerical value assigned to it (the first one in the list has 1, the second 2 and so on), each one by default has a different one to allow things like comparions:
+## Values of an enum's values
+Each enum's value has a numerical value assigned to it (the first one in the list has 1, the second 2 and so on), each one by default has a different one to allow things like comparions:
 ```
 local enum {
     RED, //0
@@ -22,7 +22,7 @@ print(car1 == car2); //true
 print(car2 == car3); //false
 ```
 
-If for any reason you _have_ to give the enums a specific value, you can do that:
+If for any reason you _have_ to give the enum' values a specific value, you can do that:
 ```
 local enum {
     RED = 6, //6

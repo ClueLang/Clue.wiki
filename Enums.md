@@ -9,7 +9,7 @@ local enum {
 car.color = RED;
 ```
 
-## Values of an enum's values
+## Enum values
 Each enum's value has a numerical value assigned to it (the first one in the list has 1, the second 2 and so on), each one by default has a different one to allow things like comparions:
 ```
 local enum {

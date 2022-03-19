@@ -41,7 +41,6 @@ b = a + 3;
 ## Altering variables
 Altering already defined variables works the same way as Lua, but Clue adds special operators to make some common operations easier:
 ```
-local a, b, c, d, e, f, g, h;
 a = 0;
 b += 1;
 c -= 2;
@@ -49,11 +48,12 @@ d *= 3;
 e /= 4;
 f ^= 5;
 g ..= "6";
-h ?= 7;
+h %= 7;
+i ?= 8;
+j := 9;
 ```
 This code would be converted to:
 ```lua
-local a, b, c, d, e, f, g, h;
 a = 0;
 b = b + 1;
 c = c - 2;
@@ -61,7 +61,9 @@ d = d * 3;
 e = e / 4;
 f = f ^ 5;
 g = g .. [[6]];
-h = h and 7;
+h = h % 7;
+i = i and 8;
+j = j or 9;
 ```
 
 ### Pseudo variables

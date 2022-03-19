@@ -88,12 +88,12 @@ local fn foo(x = 3, y = 5) {
 This code will be converted to:
 ```lua
 local function foo(x, y)
-	if y == nil then
-		y = 5
-	end
-	if x == nil then
-		x = 3
-	end
+    if y == nil then
+        y = 5
+    end
+    if x == nil then
+        x = 3
+    end
 	
 end
 ```

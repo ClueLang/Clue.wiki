@@ -54,6 +54,9 @@ local a = _t0;
 - `/=` Divide
 - `^=` Exponentiate
 - `..=` Concatenate
+- `%=` Modulate
+- `?=` Define if itself is true
+- `:=` Define if itself is false
 
 All of these except `=` were added by Clue, click [here](https://github.com/ClueLang/Clue/wiki/Variables#altering-variables) for more info about them.
 

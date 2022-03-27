@@ -69,11 +69,11 @@ Methods work the same way but are defined and called with `::` instead of `:`.
 
 To define methods/functions inside tables the `method` keyword has to be used:
 ```
-local t = {};
+local t = {}
 method t::foo() {
     //code
 }
-t::foo();
+t::foo()
 ```
 
 ### Default values
@@ -105,11 +105,11 @@ Clue has all Lua's loops, but adds a few more loops.
 These loops remain unchanged from Lua:
 ```
 for i = 1, 10 {
-    print(i); //will print from 1 to 10
+    print(i) //will print from 1 to 10
 }
 
 for i = 10, 1, -1 {
-    print(i); //will print from 10 to 1
+    print(i) //will print from 10 to 1
 }
 ```
 
@@ -151,16 +151,16 @@ Lua's repeat until loops work the same way in Clue but use a different keyword:
 ```
 loop {
     //code
-} until x;
+} until x
 ```
 
 ### Loop loops
 These loops with a funny name will iterate forever until something external (like `break`) ends the loop:
 ```
-local x = 1;
+local x = 1
 loop {
-    x += 1;
-    if x == 5 {break} //by the way, break is a rare example where ; can be omitted
+    x += 1
+    if x == 5 {break}
 }
 ```
 
@@ -168,8 +168,8 @@ loop {
 `continue` is obviously not a loop itself but it can be used inside them, it works like `break` but instead of ending the loop it skips to the next iteration:
 ```
 for i = 1, 10 {
-    if i == 5 {continue} //like break continue can have the ; omitted
-    print(i); //this will print from 1 to 10 except 5
+    if i == 5 {continue}
+    print(i) //this will print from 1 to 10 except 5
 }
 ```
 Clue will convert continue to `goto continue;` and add `::continue::` at the end of the loop, If the Lua version you're using has a `continue` keyword you can tell Clue to use it by enabling the `--continue` flag:

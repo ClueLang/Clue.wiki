@@ -14,9 +14,10 @@ For a general introduction on Clue itself, read the [readme](https://github.com/
 3. Add the path to `clue.exe` in the PATH variable
 4. Type `clue` in cmd/PowerShell and it'll explain how to do the rest
 
+An installer will soon be made to make the process automatic
+
 ## General syntax differences
 - Code blocks are now inside `{}` instead of `then`/`do`/`repeat` and `end`/`until`
-- `;` cannot be omitted most of the time.
 - Comments are made with `// ...` or `/* ... */`
 
 ## Compiling multiple files

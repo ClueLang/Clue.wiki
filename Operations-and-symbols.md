@@ -89,6 +89,6 @@ Clue adds [safe indexing](https://github.com/ClueLang/Clue/wiki/Tables#condition
 ## Misc
 - `=` Define
 - `#` Length
-- `;` End of line
+- `;` End of expression
 - `...` Variable amount of function arguments
 - `$` [Pseudo variable](https://github.com/ClueLang/Clue/wiki/Variables#pseudo-variables)

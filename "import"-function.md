@@ -10,6 +10,6 @@ There are only 2 differences `import` and `require`, there are:
 ## Loading Lua files in Clue code
 Loading a Lua file in Clue is actually very simple, the `require` function has not been altered so using it will work just fine.
 ```
-local x = require("myLuaFile");
-local y = import("myClueFile");
+local x = require("myLuaFile")
+local y = import("myClueFile")
 ```

@@ -1,6 +1,49 @@
+## Numbers
+Numbers work the same way as they do in Lua:
+
+```
+local a = 10
+local c = 15.3
+local c = 30e10
+local b = 0xFF
+local d = 0b1011
+```
+
+Note that not all verions and modifcations Lua may support all of these ways to make numbers.
+
+## Booleans
+Booleans use different operators:
+- `and` -> `&&`
+- `or` -> `||`
+- `not` -> `!`
+
+```
+if (condition1 && condition2) || !condition3 {
+    //...
+}
+```
+
+## Strings
+Strings are converted to literal strings when compiling:
+```
+local a = "hello world"
+local b = "
+    text
+"
+```
+the above is compiled to:
+```
+local a = [[hello world]]
+local b = [[
+    text
+]]
+```
+This is temporary and will be changed.
+
+## Tables
 Tables work the same way they do in Lua, but with a few additions:
 
-## Metatables
+### Metatables
 Metatables get a little easier to do with the new `meta` keyword:
 ```
 local mytable = {
@@ -17,7 +60,7 @@ local othertable = {
 };
 ```
 
-## Conditional indexing
+### Conditional indexing
 If you're not sure if you're indexing a table or not you can use `?.`, `?[` or `?::` to check beforehand:
 ```
 x = a.b?.c;

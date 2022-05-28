@@ -8,13 +8,20 @@ It will also assume that you _already know Lua_ and will not explain Lua itself.
 
 For a general introduction on Clue itself, read the [readme](https://github.com/ClueLang/Clue/blob/main/README.md).
 
-## How to install and use
-1. Download the latest release and save it somewhere
-2. Open your system variables
-3. Add the path to `clue.exe` in the PATH variable
-4. Type `clue` in cmd/PowerShell and it'll explain how to do the rest
+## How to install
 
-An installer will soon be made to make the process automatic
+### Using PowerShell (admin perms required)
+1. Paste and run the below line in your PowerShell
+```powershell
+md $Env:ProgramFiles\Clue -f >$null&&iwr((iwr https://api.github.com/repos/ClueLang/Clue/releases?per_page=1).Content|ConvertFrom-Json).assets[0].browser_download_url -o "$Env:ProgramFiles\Clue\clue.exe"&&[Environment]::SetEnvironmentVariable('Path',$Env:PATH+";$Env:ProgramFiles\Clue",'Machine')
+```
+2. Type `clue` in your PowerShell to run the compiler, it will explain the rest
+
+### Manual insallation
+1. Download the latest release and save it somewhere
+2. Open your system environment variables
+3. Add the path to the directory that contains `clue.exe` in the PATH variable
+4. Type `clue` in your cmd/PowerShell to run the compiler, it will explain the rest
 
 ## General syntax differences
 - Code blocks are now inside `{}` instead of `then`/`do`/`repeat` and `end`/`until`

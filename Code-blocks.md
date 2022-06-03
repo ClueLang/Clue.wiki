@@ -23,6 +23,35 @@ if condition {
 }
 ```
 
+## Match blocks
+Match blocks compare an expression and run the code block corresponding to a value matching the expression:
+```
+match expr {
+    1 => {
+        //this code block will be run if expr equals to 1
+    }
+    2 || 3 => {
+        //this other code block will be run instead if expr equals to either 2 or 3
+    }
+}
+```
+
+### `default`
+If the expression does not match with any other block, a special case can be set:
+```
+match expr {
+    1 => {
+        //this code block will be run if expr equals to 1
+    }
+    2 || 3 => {
+        //this other code block will be run instead if expr equals to either 2 or 3
+    }
+    default => {
+        //this last code block will be run if expr does not match with any other value
+    }
+}
+```
+
 ## Do blocks
 These ones don't use the `do` keyword anymore, they only need `{` and `}`:
 ```

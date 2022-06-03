@@ -24,21 +24,19 @@ if (condition1 && condition2) || !condition3 {
 ```
 
 ## Strings
-Strings are converted to literal strings when compiling:
+Strings can now be multilined, but when compiling Clue will ignore every newline and tab:
 ```
-local a = "hello world"
-local b = "
-    text
+local longstr = "
+	this is \n
+	a multilined-
+	string!
 "
 ```
-the above is compiled to:
+This code will be compiled to:
+```lua
+local longstr = "this is \na multilined-string!";
 ```
-local a = [[hello world]]
-local b = [[
-    text
-]]
-```
-This is temporary and will be changed.
+**NOTE:** Clue will only ignore *tabs*, it won't ignore them if you indentate with tabs!
 
 ## Tables
 Tables work the same way they do in Lua, but with a few additions:
@@ -67,7 +65,7 @@ x = a.b?.c;
 y = a?.b.c;
 z = a?.b?.c;
 ```
-This code will be converted to:
+This code will be compiled to:
 ```lua
 x = (a.b and a.b.c);
 y = (a and a.b.c);

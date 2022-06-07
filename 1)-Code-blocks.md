@@ -35,6 +35,15 @@ match expr {
     }
 }
 ```
+This code will be converted to:
+```
+local _match = expr;
+if (_match == 1) then
+	
+elseif (_match == 2) or (_match == 3) then
+	
+end
+```
 
 ### `default`
 If the expression does not match with any other block, a special case can be set:
@@ -50,6 +59,17 @@ match expr {
         //this last code block will be run if expr does not match with any other value
     }
 }
+```
+This code will be converted to:
+```
+local _match = expr;
+if (_match == 1) then
+	
+elseif (_match == 2) or (_match == 3) then
+	
+else 
+	
+end
 ```
 
 ## Do blocks

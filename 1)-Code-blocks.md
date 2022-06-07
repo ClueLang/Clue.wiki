@@ -277,3 +277,4 @@ for i = 1, 10, 1 do
     print(i)
 end
 ```
+**NOTE:** in Clue 2.2 this flag will be reversed!

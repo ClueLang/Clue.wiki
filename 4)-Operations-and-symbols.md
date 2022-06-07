@@ -80,11 +80,11 @@ You can choose the name of the variable that stores the `bit` library, and you w
 - `.` String-keys indexing
 - `[]` Normal indexing
 - `::` Method indexing
-- `?.` Safe `.` indexing
-- `?[]` Safe `[]` indexing
-- `?::` Safe `::` indexing
+- `?.` Conditional `.` indexing
+- `?[]` Conditional `[]` indexing
+- `?::` Conditional `::` indexing
 
-Clue adds [safe indexing](https://github.com/ClueLang/Clue/wiki/Tables#conditional-indexing) and replaces `:` with `::`.
+Clue adds [conditional indexing](https://github.com/ClueLang/Clue/wiki/Tables#conditional-indexing) and replaces `:` with `::`.
 
 ## Misc
 - `=` Define

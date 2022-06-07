@@ -5,6 +5,8 @@ These flags can be toggled when compiling, most of the flags alter the output, b
 
 When this flag is enabled Clue will not use `goto` when compiling `continue` statements and will instead assume the version of Lua you're compiling to has a proper `continue` keyword.
 
+**NOTE:** in Clue 2.2 this flag will be reversed!
+
 ## `--dontsave`
 **Short version: `-d`**
 

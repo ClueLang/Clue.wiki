@@ -41,23 +41,6 @@ local longstr = "this is \na multilined-string!";
 ## Tables
 Tables work the same way they do in Lua, but with a few additions:
 
-### Metatables
-Metatables get a little easier to do with the new `meta` keyword:
-```
-local mytable = {
-    x = 3,
-    meta index = {b = 5}
-};
-```
-This table would have a metatable with the `__index` metamethod that points to the table `{b = 5}`.
-
-All metamethods names are the same as Lua's but without the `__`, except for a few operator related metamethods that can use the operator itself:
-```
-local othertable = {
-    meta + = fn() {/* ... */}
-};
-```
-
 ### Conditional indexing
 If you're not sure if you're indexing a table or not you can use `?.`, `?[` or `?::` to check beforehand:
 ```
@@ -74,3 +57,20 @@ z = (a and a.b and a.b.c);
 Note that it only checks if the variable exists, it does not check if it's a table or something that can be indexed.
 
 Also note that calling functions while using conditional indexing may sometimes lead the output to call the function/method more than once.
+
+### Metatables
+Metatables get a little easier to do with the new `meta` keyword:
+```
+local mytable = {
+    x = 3,
+    meta index = {b = 5}
+};
+```
+This table would have a metatable with the `__index` metamethod that points to the table `{b = 5}`.
+
+All metamethods names are the same as Lua's but without the `__`, except for a few operator related metamethods that can use the operator itself:
+```
+local othertable = {
+    meta + = fn() {/* ... */}
+};
+```

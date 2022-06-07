@@ -36,7 +36,7 @@ match expr {
 }
 ```
 This code will be converted to:
-```
+```lua
 local _match = expr;
 if (_match == 1) then
 	
@@ -61,7 +61,7 @@ match expr {
 }
 ```
 This code will be converted to:
-```
+```lua
 local _match = expr;
 if (_match == 1) then
 	
@@ -70,6 +70,42 @@ elseif (_match == 2) or (_match == 3) then
 else 
 	
 end
+```
+
+## Try catch blocks
+The `try` block will run the given code block in protected mode: if the code errors your program will still continue:
+```
+try {
+    //code
+}
+```
+(Note: try blocks are converted into `pcall` calls, but they should *not* always be used instead of `pcall`: try blocks create a new function for pcall every time the block is ran in the code (this is to keep the scope working), if your try block only calls functions use `pcall` directly!)
+
+After a try block a `catch` block can be added, the catch block will only be ran if the try block resulted in an error:
+```
+try {
+    error("error message");
+} catch {
+    print("an error happened!");
+}
+```
+If you want to know the error message you can supply a variable name to the catch block:
+```
+try {
+    error("error message");
+} catch msg {
+    print(msg); //will print "error message"
+}
+```
+This will be converted to:
+```lua
+local _check, msg = pcall(function()
+    error("error message");
+end)
+if not _check then
+    print(msg);
+end
+--you can also use _check and msg outside of the try catch block if you need to
 ```
 
 ## Do blocks
@@ -241,30 +277,3 @@ for i = 1, 10, 1 do
     print(i)
 end
 ```
-
-## Try catch blocks
-The `try` block will run the given code block in protected mode: if the code errors your program will still continue:
-```
-try {
-    //code
-}
-```
-(Note: try blocks are converted into `pcall` calls, but they should *not* always be used instead of `pcall`: try blocks create a new function for pcall every time the block is ran in the code (this is to keep the scope working), if your try block only calls functions use `pcall` directly!)
-
-After a try block a `catch` block can be added, the catch block will only be ran if the try block resulted in an error:
-```
-try {
-    error("error message");
-} catch {
-    print("an error happened!");
-}
-```
-If you want to know the error message you can supply a variable name to the catch block:
-```
-try {
-    error("error message");
-} catch msg {
-    print(msg); //will print "error message"
-}
-```
-(The variable can also be used outside of the catch block.)

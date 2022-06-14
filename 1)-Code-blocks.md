@@ -183,6 +183,16 @@ local function foo(x, y)
 end
 ```
 
+### Anonymous functions
+Like in Lua functions can be used as values and as arguments in other functions:
+```
+local foo = fn(x, y) {/*...*/}
+
+bar(fn {
+    //if an anonymous function does not have any arguments the () can be omitted
+})
+```
+
 ## Loops
 Clue has all Lua's loops, but adds a few more loops.
 
@@ -257,9 +267,18 @@ for i = 1, 10 {
     print(i) //this will print from 1 to 10 except 5
 }
 ```
-Clue will convert continue to `goto continue;` and add `::continue::` at the end of the loop, If the Lua version you're using has a `continue` keyword you can tell Clue to use it by enabling the `--continue` flag:
+Clue will assume the version of Lua you're compiling to also has a `continue` keyword and it will use it in the output, if your Lua version doesn't have that keyword but it has `goto` you can tell Clue to use a `::continue::` label and `goto continue;` with the `--continue` flag:
 ```lua
 --without the flag enabled
+for i = 1, 10, 1 do
+    if i==5 then
+        continue;
+    end
+    print(i)
+end
+```
+```lua
+--with the flag enabled
 for i = 1, 10, 1 do
     if i==5 then
         goto continue;
@@ -268,13 +287,3 @@ for i = 1, 10, 1 do
     ::continue::
 end
 ```
-```lua
---with the flag enabled
-for i = 1, 10, 1 do
-    if i==5 then
-        continue;
-    end
-    print(i)
-end
-```
-**NOTE:** in Clue 2.2 this flag will be reversed!

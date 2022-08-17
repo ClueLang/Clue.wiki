@@ -5,10 +5,11 @@ This page lists all operators and symbols available in Clue.
 - `-` Subtraction
 - `*` Multiplication
 - `/` Division
+- `/_` Floor division
 - `%` Modulo
 - `^` Exponentiation
 
-These operators remain unchanged from Lua.
+These operators remain unchanged from Lua except floor division.
 
 ## Comparison
 - `==` Equals

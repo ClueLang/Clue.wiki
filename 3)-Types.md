@@ -92,3 +92,24 @@ local othertable = {
     meta + = fn() {/* ... */}
 };
 ```
+
+An external table can also be used as a metatable with the `meta with` keyword:
+```
+local mt = {
+  __add = fn() {
+    //...
+  }
+}
+local t = {meta with mt}
+```
+
+This would compile to: 
+
+```lua
+local mt = {
+  __add = function()
+  end
+}
+
+local t = setmetatable({},mt)
+```

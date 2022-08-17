@@ -21,7 +21,7 @@ md $Env:ProgramFiles\Clue -f >$null&&iwr((iwr https://api.github.com/repos/ClueL
 1. Paste and run this command in the console: `git clone https://github.com/ClueLang/Clue.git && cd Clue && cargo install --path .`
 2. Type `clue` in the console to run the compiler, it will explain the rest
 
-### Manual insallation
+### Manual installation
 1. Download the latest release and save it somewhere
 2. Open your system environment variables
 3. Add the path to the directory that contains `clue.exe` in the PATH variable
@@ -32,7 +32,7 @@ md $Env:ProgramFiles\Clue -f >$null&&iwr((iwr https://api.github.com/repos/ClueL
 - Comments are made with `// ...` or `/* ... */`
 
 ## Compiling multiple files
-Clue will always output a single file: if more .clue files are compiled at once they will be merged togheter in `main.lua`, the output of these files will be stored as functions inside the table `_modules` (which should not be edited).
+Clue will always output a single file: if more .clue files are compiled at once they will be merged together in `main.lua`, the output of these files will be stored as functions inside the table `_modules` (which should not be edited).
 
 If multiple files are compiled Clue will make the Lua code start from `main.clue`, as such that file must be present and it should handle loading the other files.
 

@@ -2,8 +2,13 @@ These flags can be toggled when compiling, most of the flags alter the output, b
 
 ## `--continue`
 **Short version: `-c`**
-
-When this flag is enabled Clue will use `goto continue;` and a `::continue::` label when compiling `continue` keywords instead of assuming the version of Lua you're compiling to has a proper `continue` keyword.
+This flag has three mode to choose from:
+1. Simple:
+    This mode uses the native `continue` keyword and can only be used in implementations which support it
+2. Luajit:
+    Clue will use `goto continue;` and a `::continue::` label when compiling `continue` keywords instead of assuming the version of Lua you're compiling to has a proper `continue` keyword. This will work with most versions of lua.
+3. Moonscript:
+    This approach is guaranteed to work with any version of lua although it has a performance impact because it uses a loop.
 
 ## `--debugcomments`
 **Short version: `-d`**

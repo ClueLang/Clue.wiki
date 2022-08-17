@@ -9,7 +9,7 @@ local b = 0xFF
 local d = 0b1011
 ```
 
-Note that not all verions and modifcations Lua may support all of these ways to make numbers.
+Note that not all versions and modifications Lua may support all of these ways to make numbers.
 
 ## Booleans
 Booleans use different operators:
@@ -24,6 +24,9 @@ if (condition1 && condition2) || !condition3 {
 ```
 
 ## Strings
+
+### Regular strings
+
 Strings can now be multilined, but when compiling Clue will ignore every newline and tab:
 ```
 local longstr = "
@@ -36,7 +39,22 @@ This code will be compiled to:
 ```lua
 local longstr = "this is \na multilined-string!";
 ```
-**NOTE:** Clue will only ignore *tabs*, it won't ignore them if you indentate with tabs!
+> **NOTE:** Clue will only ignore *tabs*, it won't ignore them if you indentate with tabs! It wont ignore *spaces*.
+
+### Raw strings
+Clue also offers raw strings which preserve newlines and tabs more like Lua's multiline strings. Raw strings are wrapped in `` ` ``:
+```
+local rawstring = `this
+is a
+raw	string`
+```
+
+This code will be compiled to:
+```lua
+local rawstring = [[this
+is a
+raw	string]]
+```
 
 ## Tables
 Tables work the same way they do in Lua, but with a few additions:

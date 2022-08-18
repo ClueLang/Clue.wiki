@@ -6,7 +6,7 @@ macro mymacro ...macro expansion...
 ```
 
 ## Macros with arguments
-Macros can take arguments. These arguments can be accessed in the form of pseudo variables (see [here](https://github.com/ClueLang/Clue/wiki/2)-Variables#pseudo-variables)):
+Macros can take arguments. These arguments can be accessed in the form of pseudo variables (see [here](https://github.com/ClueLang/Clue/wiki/2\)-Variables#pseudo-variables)):
 
 ```
 macro add $1+$2

@@ -22,8 +22,8 @@ macro hello "hello"
 macro add $1+$2
 
 print(@add(1,2)))
-print(@a) // no arguments so no ()
-print(@a()) // this also works
+print(@hello) // no arguments so no ()
+print(@hello()) // this also works
 ```
 These macro calls will expand to:
 ```lua

@@ -10,18 +10,13 @@ For a general introduction on Clue itself, read the [readme](https://github.com/
 
 ## How to install
 
-### Using PowerShell (admin perms required)
-1. Paste and run the below line in your PowerShell
-```powershell
-md $Env:ProgramFiles\Clue -f >$null&&iwr((iwr https://api.github.com/repos/ClueLang/Clue/releases?per_page=1).Content|ConvertFrom-Json).assets[0].browser_download_url -o "$Env:ProgramFiles\Clue\clue.exe"&&[Environment]::SetEnvironmentVariable('Path',$Env:PATH+";$Env:ProgramFiles\Clue",'Machine')
-```
-2. Type `clue` in your PowerShell to run the compiler, it will explain the rest
-
-### Linux (cargo required)
-1. Paste and run this command in the console: `git clone https://github.com/ClueLang/Clue.git && cd Clue && cargo install --path .`
+### Using Cargo
+1. Paste and run this command in the console: `cargo install clue`
 2. Type `clue` in the console to run the compiler, it will explain the rest
 
-### Manual installation
+Additionally, `CARGO_PROFILE_RELEASE_LTO` can be used to make Clue run faster, at the expense of a slower install time: `CARGO_PROFILE_RELEASE_LTO=true cargo install clue`
+
+### Manual insallation
 1. Download the latest release and save it somewhere
 2. Open your system environment variables
 3. Add the path to the directory that contains `clue.exe` in the PATH variable

@@ -29,7 +29,7 @@ They can be useful when the Lua version you're using is slow with globals, does 
 
 Note that due to the way Lua handles locals at file scope (yes statics are just that) you may not be able to define more than around 200 statics.
 
-Since statics are locals are file scope, they will act like globals _only inside Clue code_ (because every Clue file is merged into one).
+Since statics are locals at file scope, they will act like globals _only inside Clue code_ (because every Clue file is merged into one).
 ```
 static a, b, c;
 ```

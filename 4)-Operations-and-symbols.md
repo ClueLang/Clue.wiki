@@ -85,7 +85,7 @@ You can choose the name of the variable that stores the `bit` library, and you w
 - `?[]` Conditional `[]` indexing
 - `?::` Conditional `::` indexing
 
-Clue adds [conditional indexing](https://github.com/ClueLang/Clue/wiki/Tables#conditional-indexing) and replaces `:` with `::`.
+Clue adds [conditional indexing](https://github.com/ClueLang/Clue/wiki/3)-Types#conditional-indexing) and replaces `:` with `::`.
 
 ## Misc
 - `=` Define

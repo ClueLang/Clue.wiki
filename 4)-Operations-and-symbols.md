@@ -56,8 +56,9 @@ local a = _t0;
 - `^=` Exponentiate
 - `..=` Concatenate
 - `%=` Modulate
-- `?=` Define if itself is true
-- `:=` Define if itself is false
+- `&&=` Define if itself is true
+- `||=` Define if itself is false
+- `??=` Define if itself is nil
 
 All of these except `=` were added by Clue, click [here](https://github.com/ClueLang/Clue/wiki/Variables#altering-variables) for more info about them.
 
@@ -93,3 +94,8 @@ Clue adds [conditional indexing](https://github.com/ClueLang/Clue/wiki/Types#con
 - `;` End of expression
 - `...` Variable amount of function arguments
 - `$` [Pseudo variable](https://github.com/ClueLang/Clue/wiki/Variables#pseudo-variables)
+
+## Deprecated
+- `?>` PGet, removed entirely (b2.0.86)
+- `?=` Replaced by `&&=` (3.0.0)
+- `:=` Replaced by `||=` (3.0.0)

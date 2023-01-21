@@ -14,7 +14,11 @@ For a general introduction on Clue itself, read the [readme](https://github.com/
 1. Paste and run this command in the console: `cargo install clue`
 2. Type `clue` in the console to run the compiler, it will explain the rest
 
-Additionally, `CARGO_PROFILE_RELEASE_LTO` can be used to make Clue run faster, at the expense of a slower install time: `CARGO_PROFILE_RELEASE_LTO=true cargo install clue`
+Clue supports extra features that can be toggled when installing:
+* `interpreter`: adds the `--execute` flag to let Clue run the generated output using [mlua](https://github.com/khvzak/mlua)
+* `rpmalloc`: uses [rpmalloc](https://github.com/EmbarkStudios/rpmalloc-rs) to improve performance, not available on all platforms
+
+By default Clue enables both features.
 
 ### Manual insallation
 1. Download the latest release and save it somewhere

@@ -267,7 +267,9 @@ for i = 1, 10 {
     print(i) //this will print from 1 to 10 except 5
 }
 ```
-Clue will assume the version of Lua you're compiling to also has a `continue` keyword and it will use it in the output, if your Lua version doesn't have that keyword but it has `goto` you can tell Clue to use a `::continue::` label and `goto continue;` with the `--continue` flag:
+Clue will assume the version of Lua you're compiling to also has a `continue` keyword and it will use it in the output, if your Lua version doesn't have that keyword the `--continue` flag can be used to alter the output:
+
+If your Lua has `goto` you can tell Clue to use a `::continue::` label and `goto continue;` with the `--continue=luajit` flag:
 ```lua
 --without the flag enabled
 for i = 1, 10, 1 do
@@ -285,5 +287,22 @@ for i = 1, 10, 1 do
     end
     print(i)
     ::continue::
+end
+```
+Otheriwise, `--continue=moonscript` can be used:
+```lua
+for i = 1, 10, 1 do
+    local _internal0 = false;
+        repeat 
+            if i==5 then
+                _internal0 = true;
+                break;
+            end
+        print(i);
+        _internal0 = true;
+    until true
+    if not _internal0 then
+        break;
+    end
 end
 ```

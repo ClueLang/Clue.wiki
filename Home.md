@@ -35,4 +35,4 @@ Clue will always output a single file: if more .clue files are compiled at once 
 
 If multiple files are compiled Clue will make the Lua code start from `main.clue`, as such that file must be present and it should handle loading the other files.
 
-To load a files you can use the `import` function, read more about it [here](https://github.com/ClueLang/Clue/wiki/7)-%22import%22-function)
+To load a files you can use the `import` function, read more about it [here](https://github.com/ClueLang/Clue/wiki/7.-%22import%22-function)

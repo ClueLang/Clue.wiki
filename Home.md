@@ -20,8 +20,35 @@ Clue supports extra features that can be toggled when installing:
 
 By default Clue enables both features.
 
+### Using Linux packages
+These can be downloaded in the [latest release](https://github.com/ClueLang/Clue/releases/latest).
+* .deb
+```
+sudo dpkg -i clue_<version>_<arch>.deb
+```
+* .rpm
+```
+sudo rpm -i clue-<version>.<arch>.rpm
+```
+
+### Using the [AUR](https://aur.archlinux.org/clue)
+* With paru
+```sh
+paru -S clue
+```
+* With yay
+```
+yay -S clue
+```
+* With makepkg
+```sh
+git clone https://aur.archlinux.org/clue.git
+cd clue
+makepkg -si
+```
+
 ### Manual insallation
-1. Download the latest release and save it somewhere
+1. Download the [latest release](https://github.com/ClueLang/Clue/releases/latest) and save it somewhere
 2. Open your system environment variables
 3. Add the path to the directory that contains `clue.exe` in the PATH variable
 4. Type `clue` in your cmd/PowerShell to run the compiler, it will explain the rest
@@ -35,4 +62,4 @@ Clue will always output a single file: if more .clue files are compiled at once 
 
 If multiple files are compiled Clue will make the Lua code start from `main.clue`, as such that file must be present and it should handle loading the other files.
 
-To load a files you can use the `import` function, read more about it [here](https://github.com/ClueLang/Clue/wiki/7.-%22import%22-function)
+To load other files you can use the `@import` directive, read more about it [here](https://github.com/ClueLang/Clue/wiki/7.-%22import%22-function)
